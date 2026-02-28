@@ -1,0 +1,49 @@
+/* Glassmorphism Container with Hover Effects */
+.container {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 
+        0 20px 40px rgba(0,0,0,0.1),
+        0 0 0 1px rgba(255, 255, 255, 0.2);
+    width: 100%;
+    max-width: 320px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #667eea, #764ba2, #667eea);
+    border-radius: 20px;
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.3s ease;
+}
+
+.container:hover::before {
+    opacity: 0.7;
+}
+
+/* Navbar Button Hover Effects */
+.btn-ghost:hover {
+  background-color: rgba(139, 92, 246, 0.1) !important;
+  color: rgb(126, 34, 206) !important;
+  transform: scale(1.05) !important;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.3s ease !important;
+}
+
+.btn-primary:hover {
+  background-color: rgb(126, 34, 206) !important;
+  transform: scale(1.05) !important;
+  box-shadow: 0 10px 15px -3px rgba(139, 92, 246, 0.3) !important;
+  transition: all 0.3s ease !important;
+}
