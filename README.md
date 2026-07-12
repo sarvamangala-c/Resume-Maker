@@ -15,28 +15,14 @@ A full-stack resume builder application with AI-powered resume generation capabi
 
 Before running the application, ensure you have the following installed:
 
-1. **Java 17+** - Required for the Spring Boot backend
+1. **Java 21+** - Required for the Spring Boot backend (Download from Microsoft or Oracle)
 2. **Node.js 16+** - Required for the React frontend
-3. **MongoDB** - Database for storing resume data
-4. **Maven** - For building the backend (optional, JAR is included)
+3. **MongoDB Atlas** - Cloud database (configured in application.properties)
+4. **Maven** - For building the backend (optional, can be downloaded if needed)
 
 ## Quick Start
 
-### Method 1: Using the Master Startup Script (Recommended)
-
-1. Navigate to the project root directory:
-   ```bash
-   cd "D:\resume maker"
-   ```
-
-2. Run the master startup script:
-   ```bash
-   start-app.bat
-   ```
-
-This will automatically start both the backend and frontend servers in separate windows.
-
-### Method 2: Manual Startup
+### Method 1: Manual Startup (Current Recommended Method)
 
 #### Starting the Backend
 
@@ -45,9 +31,14 @@ This will automatically start both the backend and frontend servers in separate 
    cd "D:\resume maker\resume-ai-backend"
    ```
 
-2. Run the backend startup script:
+2. Build the backend with Maven:
    ```bash
-   start-backend.bat
+   mvn clean package
+   ```
+
+3. Run the backend JAR file:
+   ```bash
+   java -jar target\resume-ai-backend-0.0.1-SNAPSHOT.jar
    ```
 
 #### Starting the Frontend
@@ -61,6 +52,20 @@ This will automatically start both the backend and frontend servers in separate 
    ```bash
    start-frontend.bat
    ```
+
+### Method 2: Using Individual Startup Scripts
+
+#### Starting the Backend
+```bash
+cd "D:\resume maker\resume-ai-backend"
+run.bat
+```
+
+#### Starting the Frontend
+```bash
+cd "D:\resume maker\resume_frontend"
+start-frontend.bat
+```
 
 ## Accessing the Application
 
@@ -90,9 +95,10 @@ resume maker/
 ### Common Issues
 
 1. **Backend won't start**
-   - Ensure Java 17+ is installed and in your PATH
-   - Check if the JAR file exists in `resume-ai-backend/target/`
+   - Ensure Java 21+ is installed and JAVA_HOME is configured
+   - Check if Maven is installed if building from source
    - Verify port 9000 is not already in use
+   - Check that MongoDB Atlas connection is working
 
 2. **Frontend won't start**
    - Ensure Node.js 16+ is installed
@@ -100,14 +106,20 @@ resume maker/
    - Verify port 5173 is not already in use
 
 3. **MongoDB Connection Issues**
-   - Ensure MongoDB is running on the default port (27017)
+   - The application uses MongoDB Atlas cloud database
    - Check the MongoDB URI in `application.properties`
-   - Verify MongoDB credentials if using authentication
+   - Ensure network connectivity to MongoDB Atlas
+   - Verify MongoDB Atlas credentials are correct
 
-4. **Sample Data Not Loading**
-   - This is normal behavior when the backend is offline
-   - The application will automatically load sample data for guest users
-   - Check browser console for any errors
+4. **Authentication Errors (401 Unauthorized)**
+   - The security configuration has been updated to allow public access to resume endpoints
+   - If you encounter 401 errors, check SecurityConfig.java
+   - Ensure `/api/mongo/**` endpoints are in the permitAll list
+
+5. **Build Errors**
+   - If Maven build fails, ensure Java 21 is properly installed
+   - Check that JAVA_HOME environment variable is set correctly
+   - Try running Maven with elevated permissions
 
 ### Testing the Application
 
@@ -156,18 +168,31 @@ npm run build
 
 Edit `resume-ai-backend/src/main/resources/application.properties` to configure:
 
-- Server port
-- MongoDB connection
+- Server port (default: 9000)
+- MongoDB connection (currently configured for MongoDB Atlas)
 - JWT settings
 - CORS settings
+
+**Current Configuration:**
+- MongoDB Atlas connection is active
+- JWT authentication is temporarily disabled for development
+- All public endpoints are accessible without authentication
 
 ### Frontend Configuration
 
 Edit `resume_frontend/vite.config.js` to configure:
 
-- Development server port
+- Development server port (default: 5173)
 - API proxy settings
 - Build options
+
+### Security Configuration
+
+The application security is configured in `SecurityConfig.java`:
+
+- Authentication filter is currently disabled for development
+- Public endpoints include `/api/v1/auth/**`, `/api/resume/**`, `/api/mongo/**`
+- CORS is configured for localhost:5173 and localhost:5174
 
 ## Support
 
@@ -176,7 +201,27 @@ If you encounter any issues:
 1. Check the troubleshooting section above
 2. Verify all prerequisites are installed
 3. Check the console logs in both frontend and backend
-4. Ensure MongoDB is running and accessible
+4. Ensure MongoDB Atlas is accessible from your network
+
+## Current Setup Status
+
+**Recent Changes Made:**
+- Updated Java requirement from 17+ to 21+ (Spring Boot 3.4.2 requirement)
+- Configured MongoDB Atlas cloud database connection
+- Temporarily disabled JWT authentication filter for development
+- Updated security configuration to allow public access to resume endpoints
+- Fixed compilation errors in SecurityConfig.java
+
+**Known Issues:**
+- MongoDB DNS resolution may occasionally fail but typically recovers
+- Some endpoints may show DNS warnings in logs but function correctly
+- Authentication is currently disabled for development purposes
+
+**Deployment Notes:**
+- For production deployment, re-enable JWT authentication
+- Update MongoDB credentials for production environment
+- Configure proper CORS settings for production domains
+- Enable security filters for protected endpoints
 
 ## License
 

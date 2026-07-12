@@ -15,12 +15,10 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import com.service.backend.security.jwt.AuthEntryPointJwt;
-import com.service.backend.security.jwt.AuthTokenFilter;
 import com.service.backend.security.jwt.JwtUtils;
 
 import java.security.Key;
@@ -61,11 +59,15 @@ public class SecurityConfig {
                     "/favicon.ico",
                     "/static/**",
                     "/error",
+                    "/api/health",
                     "/api/v1/user/register",
                     "/api/v1/user/login",
                     "/api/v1/auth/**",
                     "/api/resume/**",
                     "/api/resume/health",
+                    "/api/mongo/**",
+                    "/api/mongo/resumes",
+                    "/api/mongo/resumes/**",
                     "/api/test/**",
                     "/v3/api-docs/**",
                     "/swagger-ui/**",
@@ -76,8 +78,7 @@ public class SecurityConfig {
             )
             .httpBasic(AbstractHttpConfigurer::disable)
             .formLogin(AbstractHttpConfigurer::disable)
-            .exceptionHandling(exception -> exception.authenticationEntryPoint(unauthorizedHandler))
-            .addFilterBefore(authenticationJwtTokenFilter(), UsernamePasswordAuthenticationFilter.class);
+            .exceptionHandling(exception -> exception.authenticationEntryPoint(unauthorizedHandler));
             
         return http.build();
     }
@@ -107,10 +108,10 @@ public class SecurityConfig {
         return authConfig.getAuthenticationManager();
     }
 
-    @Bean
-    public AuthTokenFilter authenticationJwtTokenFilter() {
-        return new AuthTokenFilter();
-    }
+    // @Bean
+    // public AuthTokenFilter authenticationJwtTokenFilter() {
+    //     return new AuthTokenFilter();
+    // }
 
     @Bean
     public PasswordEncoder passwordEncoder() {

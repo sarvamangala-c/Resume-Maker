@@ -12,7 +12,11 @@ axiosInstance.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem('token');
     if (token) {
-      config.headers.Authorization = `Bearer ${token}`;
+      if (config.headers.set) {
+        config.headers.set('Authorization', `Bearer ${token}`);
+      } else {
+        config.headers['Authorization'] = `Bearer ${token}`;
+      }
     }
     return config;
   },
@@ -62,7 +66,7 @@ export const getUserResumeData = async () => {
 // Save user's resume data to backend
 export const saveUserResumeData = async (resumeData) => {
   const response = await axiosInstance.post(
-    "/api/mongo/resumes",
+    "/api/mongo/resumes/user",
     resumeData,
     {
       timeout: 10000, // 10 seconds timeout

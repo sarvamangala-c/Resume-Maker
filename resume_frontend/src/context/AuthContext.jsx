@@ -23,6 +23,17 @@ export const AuthProvider = ({ children }) => {
   const checkAuthStatus = useCallback(async () => {
     console.log(' [AuthContext] checkAuthStatus called');
 
+    // Skip API call if no token exists - user is a guest
+    const token = localStorage.getItem('token');
+    if (!token) {
+      console.log(' [AuthContext] No token found - user is a guest');
+      setCurrentUser(null);
+      setIsAuthenticated(false);
+      setError(null);
+      setLoading(false);
+      return;
+    }
+
     try {
       console.log(' [AuthContext] Making API call to getCurrentUser');
       const response = await getCurrentUser();
