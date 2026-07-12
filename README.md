@@ -66,14 +66,6 @@ run.bat
 cd "D:\resume maker\resume_frontend"
 start-frontend.bat
 ```
-
-## Accessing the Application
-
-Once both servers are running:
-
-- **Frontend**: [http://localhost:5173](http://localhost:5173)
-- **Backend API**: [http://localhost:9000](http://localhost:9000)
-
 ## Application Structure
 
 ```
